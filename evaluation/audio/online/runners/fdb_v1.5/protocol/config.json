@@ -1,0 +1,17 @@
+{
+  "frame_ms": 500,
+  "length_penalty": 0.8,
+  "listen_prob_scale": 1.0,
+  "max_slice_nums": 1,
+  "post_silence_seconds": 5.0,
+  "response_timeout": 60.0,
+  "wait_after_send": 0.0,
+  "audio_retry_attempts": 1,
+  "audio_retry_seconds": 5.0,
+  "tasks": [
+    "user_interruption",
+    "user_backchannel",
+    "talking_to_other",
+    "background_speech"
+  ]
+}

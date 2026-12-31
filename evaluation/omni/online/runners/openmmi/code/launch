@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+script_dir="$(cd -- "$(dirname -- "$0")" && pwd)"
+source "$script_dir/env.sh"
+if [[ "${1:-}" = --smoke ]]; then
+    export RUN="$RUN/pilot" LOG="$LOG/pilot"
+fi
+mkdir -p "$RUN" "$LOG"
+exec 9>"$RUN/controller.lock"; flock -n 9
+bash "$CODE/prepare.sh"
+"$PY" -Bu "$CODE/stage.py"
+if [[ "${1:-}" = --smoke ]]; then
+    exec "$PY" -Bu "$CODE/run.py" --smoke
+fi
+exec "$PY" -Bu "$CODE/run.py"

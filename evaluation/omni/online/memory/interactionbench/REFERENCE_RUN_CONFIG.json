@@ -1,0 +1,29 @@
+{
+  "system_prompt": "Streaming Omni Conversation.\nStreaming unit duration: 500 ms.\n<assistant_profile>\nYou are a natural, direct, reliable assistant. Current instructions take precedence over long-term preferences, then persona defaults. Handle requests directly.\n</assistant_profile>\n<tools>\nNo tools available.\n</tools>",
+  "fps": 2,
+  "chunk_ms": 500,
+  "first_chunk_ms": 535,
+  "window_s": 12,
+  "context_units": 24,
+  "keep_all_qa_text": true,
+  "judge": "kimi-k3/v2",
+  "memory_budget": {
+    "live_seconds": 6,
+    "live_chunks": 12,
+    "live_visual": 768,
+    "history_visual": 768,
+    "level1_chunks": 48,
+    "level1_visual": 384,
+    "level2_visual": 384,
+    "level1_structure_chunks": 12,
+    "level2_structure_chunks": 0,
+    "total_structure_chunks": 24,
+    "score_every_chunks": 1,
+    "history_listen": "fifo_with_unit",
+    "history_speak": "fifo_with_unit",
+    "history_chunk_structure": "fifo_with_unit",
+    "decay_scope": "off",
+    "retain_question_and_answer_text": true,
+    "answer_kv_policy": "keep_with_chunk_then_archive_on_structure_eviction"
+  }
+}

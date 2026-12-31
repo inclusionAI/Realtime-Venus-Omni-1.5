@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#07111f" />
+    <script src="/static/js/theme.js?v=1.5.0-name.1"></script>
+    <meta
+      name="description"
+      content="Talk to Realtime-Venus-Omni-1.5 by voice, camera, or recorded media."
+    />
+    <title>Realtime-Venus-Omni-1.5</title>
+    <link id="brand-icon" rel="icon" type="image/png" href="/static/images/venus-logo.png" />
+    <link rel="stylesheet" href="/static/css/style.css?v=1.5.0-omni.1" />
+    <link rel="stylesheet" href="/static/css/tool-calls.css?v=1.5.0-privacy.1" />
+  </head>
+  <body data-phase="idle" data-mode="camera">
+    <div class="atmosphere" aria-hidden="true">
+      <div class="haze haze-one"></div>
+      <div class="haze haze-two"></div>
+      <div class="stars"></div>
+    </div>
+    <svg
+      class="icon-library"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <symbol id="i-mic" viewBox="0 0 24 24">
+        <rect x="9" y="2" width="6" height="12" rx="3" />
+        <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8" />
+      </symbol>
+      <symbol id="i-mic-off" viewBox="0 0 24 24">
+        <path
+          d="m3 3 18 18M9 9v3a3 3 0 0 0 5 2M9 5a3 3 0 0 1 6 0v4m-10 1v2a7 7 0 0 0 12 5m2-7v2c0 .7-.1 1.4-.3 2M12 19v3m-4 0h8"
+        />
+      </symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="14" height="14" rx="3" />
+        <path d="m16 9 6-3v12l-6-3" />
+      </symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24">
+        <path
+          d="M12 16V3m-5 5 5-5 5 5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"
+        />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h16m-6-6 6 6-6 6" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M6 18 18 6" />
+      </symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24">
+        <path
+          d="m11 4-6 5H2v6h3l6 5zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"
+        />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <path d="M4 7h7m6 0h3M4 17h3m6 0h7" />
+        <circle cx="14" cy="7" r="3" />
+        <circle cx="10" cy="17" r="3" />
+      </symbol>
+      <symbol id="i-history" viewBox="0 0 24 24">
+        <path d="M5 6a9 9 0 1 1-2 9M2 3v5h5m5-2v6l4 2" />
+      </symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24">
+        <path d="M20 7a9 9 0 1 0 1 9M20 2v5h-5" />
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path
+          d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8zM14 2v6h6M8 13h8m-8 4h5"
+        />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" />
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24">
+        <path d="m9 5 7 7-7 7" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z" />
+      </symbol>
+    </svg>
+    <header class="topbar">
+      <a class="wordmark" href="/" aria-label="Realtime-Venus-Omni-1.5">
+        <img data-brand-logo src="/static/images/venus-logo-white.gif" width="48" height="48" alt="" />
+        <strong>Realtime-Venus-Omni<span class="brand-version">-1.5</span></strong>
+      </a>
+      <nav class="top-actions" data-label="conversationControls" aria-label="Conversation controls">
+        <span id="connection-state" class="connection"
+          ><span class="status-dot"></span
+          ><span data-i18n="available">Ready when you are</span></span
+        >
+        <button id="agent-button" type="button" aria-haspopup="dialog" aria-controls="agent-dialog">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="4"/>
+            <path d="m7 9 3 3-3 3m6 0h4"/>
+          </svg>
+          <span id="agent-name">Agent</span>
+          <svg class="icon agent-chevron" aria-hidden="true"><use href="#i-chevron" /></svg>
+        </button>
+        <button
+          id="history-button"
+          class="icon-button"
+          data-label="history"
+          aria-label="Conversation history"
+        >
+          <svg class="icon"><use href="#i-history" /></svg>
+        </button>
+        <button
+          id="settings-button"
+          class="icon-button"
+          data-label="settings"
+          aria-label="Settings"
+        >
+          <svg class="icon"><use href="#i-settings" /></svg>
+        </button>
+        <button id="theme-button" class="icon-button" aria-label="Switch to light theme">
+          <svg class="icon theme-sun"><use href="#i-sun" /></svg>
+          <svg class="icon theme-moon"><use href="#i-moon" /></svg>
+        </button>
+        <button
+          id="language-button"
+          class="language-button"
+          aria-label="Switch to Chinese"
+        >
+          中
+        </button>
+      </nav>
+    </header>
+    <main class="experience" id="experience">
+      <div class="introduction">
+        <p class="eyebrow">
+          <span></span><b id="frontend-model-name">Realtime-Venus-Omni-1.5</b>
+        </p>
+        <h1>
+          <span data-i18n="headline">Stay in the moment.</span><br /><em
+            data-i18n="headlineAccent"
+            >We’ll take it further.</em
+          >
+        </h1>
+      </div>
+      <section class="presence" aria-label="Realtime-Venus-Omni-1.5">
+        <canvas id="presence-canvas" aria-hidden="true"></canvas>
+        <div class="orb-caption" id="orb-caption" hidden>
+          <span class="orb-dot"></span>
+          <span id="presence-label"></span>
+        </div>
+        <div id="media-preview" class="media-preview" hidden>
+          <video id="preview-video" playsinline muted></video>
+          <audio id="preview-audio" muted controls hidden></audio>
+          <div class="preview-top">
+            <span class="preview-badge"
+              ><i></i
+              ><span id="preview-label" data-i18n="yourView"
+                >Your perspective</span
+              ></span
+            ><button
+              id="replace-video"
+              class="subtle-button"
+              hidden
+              data-media-key="replaceVideo"
+            >
+              Change video
+            </button>
+          </div>
+          <div class="preview-bottom">
+            <span id="video-name"></span><span id="video-time"></span>
+          </div>
+        </div>
+        <label
+          id="upload-zone"
+          class="upload-zone"
+          hidden
+          for="video-file"
+          tabindex="0"
+        >
+          <span class="upload-symbol"
+            ><svg class="icon"><use href="#i-upload" /></svg
+          ></span>
+          <strong data-i18n="dropTitle">Share audio or video</strong>
+          <span data-media-key="dropHint">Drop a video or audio file here, or choose one</span>
+          <small data-media-key="dropTypes">MP4, MOV, WebM, WAV, MP3 · up to 200 MB</small>
+        </label>
+        <input id="video-file" type="file" accept="video/*,.mp4,.mov,.webm,.mkv,.avi,audio/*,.wav,.mp3,.m4a,.flac,.ogg,.opus,.aac,.aiff,.aif,.wma" hidden />
+      </section>
+      <div id="mic-visualizer" class="mic-visualizer" hidden>
+        <div class="mic-heading">
+          <span class="mic-identity"><svg class="icon"><use id="mic-wave-icon" href="#i-mic" /></svg><span id="mic-wave-label">Your voice</span></span>
+          <span id="mic-pitch" class="mic-pitch"></span>
+        </div>
+        <canvas id="mic-waveform" aria-hidden="true"></canvas>
+        <span class="sr-only" data-i18n="waveformDescription">Live microphone waveform. Height follows volume; closer waves indicate higher pitch.</span>
+      </div>
+      <section
+        id="caption-area"
+        class="caption-area"
+        aria-live="polite"
+        aria-atomic="false"
+      >
+        <div id="caption" class="caption">
+          <span id="caption-speaker" class="caption-speaker" hidden>Realtime-Venus</span>
+          <p id="caption-text"></p>
+          <span class="speech-wave" aria-hidden="true"
+            ><i></i><i></i><i></i><i></i><i></i
+          ></span>
+        </div>
+      </section>
+      <section id="tool-calls" aria-live="polite" aria-atomic="true" hidden></section>
+      <template id="tool-template">
+        <article class="tool-card">
+          <div class="tool-header">
+            <span class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>
+              </svg>
+            </span>
+            <div class="tool-title">
+              <div class="tool-meta"><span data-i18n="toolCall"></span><span class="tool-time"></span></div>
+              <strong class="tool-name"></strong>
+            </div>
+            <span class="tool-status" data-i18n="notExecuted"></span>
+            <button type="button" class="tool-toggle" aria-expanded="false">
+              <span data-i18n="toolRaw"></span>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>
+            </button>
+          </div>
+          <dl class="tool-args"></dl>
+          <p class="tool-result" dir="auto" hidden></p>
+          <pre class="tool-raw" dir="ltr" tabindex="0" hidden></pre>
+        </article>
+      </template>
+      <div class="control-area">
+        <div class="mode-switch" role="group" data-label="inputMode" aria-label="Input mode">
+          <button class="mode-button" data-mode="audio" aria-pressed="false">
+            <svg class="icon"><use href="#i-mic" /></svg
+            ><span data-i18n="voiceMode">Voice</span>
+          </button>
+          <button class="mode-button selected" data-mode="camera" aria-pressed="true">
+            <svg class="icon"><use href="#i-camera" /></svg
+            ><span data-i18n="cameraMode">Camera</span>
+          </button>
+          <button class="mode-button" data-mode="file" aria-pressed="false">
+            <svg class="icon"><use href="#i-upload" /></svg
+            ><span data-media-key="videoMode">Upload</span>
+          </button>
+        </div>
+        <div class="session-controls">
+          <button
+            id="mute-mic"
+            class="round-control"
+            hidden
+            aria-pressed="false"
+            data-label="muteMic"
+            aria-label="Mute microphone"
+          >
+            <svg class="icon"><use href="#i-mic" /></svg>
+          </button>
+          <button id="start-button" class="start-button">
+            <span class="start-symbol"
+              ><svg class="icon"><use href="#i-spark" /></svg></span
+            ><span id="start-label" data-i18n="start">Start a conversation</span
+            ><svg class="icon start-arrow"><use href="#i-arrow" /></svg>
+          </button>
+          <button id="stop-button" class="stop-button" hidden>
+            <span></span><span data-i18n="end">End conversation</span>
+          </button>
+          <button
+            id="mute-output"
+            class="round-control"
+            hidden
+            aria-pressed="false"
+            data-label="muteOutput"
+            aria-label="Mute speaker"
+          >
+            <svg class="icon"><use href="#i-sound" /></svg>
+          </button>
+        </div>
+        <p id="control-hint" class="control-hint" data-i18n="startHint">
+          Your microphone turns on only when you begin.
+        </p>
+        <div id="upload-progress" class="upload-progress" hidden>
+          <span></span>
+        </div>
+      </div>
+    </main>
+    <dialog
+      id="history-dialog"
+      class="dialog history-dialog"
+      aria-labelledby="history-title"
+    >
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow" data-i18n="yourConversation">YOUR CONVERSATION</p>
+          <h2 id="history-title" data-i18n="historyTitle">
+            A thread of moments.
+          </h2>
+        </div>
+        <button
+          class="icon-button dialog-close"
+          data-label="close"
+          aria-label="Close"
+        >
+          <svg class="icon"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div id="transcript" class="transcript">
+        <p class="empty-copy" data-i18n="historyEmpty">
+          Replies will appear here.
+        </p>
+      </div>
+      <div class="dialog-footer">
+        <button id="reset-button" class="secondary-button">
+          <svg class="icon"><use href="#i-reset" /></svg
+          ><span data-i18n="newConversation">Start fresh</span></button
+        ><button
+          id="save-transcript"
+          class="text-button"
+          data-i18n="saveTranscript"
+        >
+          Save conversation
+        </button>
+      </div>
+    </dialog>
+    <dialog
+      id="settings-dialog"
+      class="dialog settings-dialog"
+      aria-label="Settings" data-label="settings"
+    >
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow" data-i18n="makeItYours">MAKE IT YOURS</p>
+        </div>
+        <button
+          class="icon-button dialog-close"
+          data-label="close"
+          aria-label="Close"
+        >
+          <svg class="icon"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <form method="dialog" id="settings-form">
+        <div class="name-setting">
+          <label for="assistant-name" data-i18n="assistantName">Assistant name</label>
+          <input id="assistant-name" type="text" placeholder="Realtime-Venus"
+            autocomplete="off" spellcheck="false" autocapitalize="off"
+            aria-describedby="assistant-hint assistant-error" />
+          <p id="assistant-hint" class="field-hint" data-i18n="assistantHint"></p>
+          <p id="assistant-error" role="alert" class="field-hint" hidden data-i18n="invalidName"></p>
+        </div>
+        <fieldset>
+          <legend data-i18n="devices">Your devices</legend>
+          <label
+            ><span data-i18n="microphone">Microphone</span
+            ><select id="microphone-device">
+              <option value="" data-i18n="defaultDevice">System default</option>
+            </select></label
+          >
+          <label><span data-i18n="cameraMode">Camera</span>
+            <select id="camera-device">
+              <option value="" data-i18n="defaultDevice">System default</option>
+            </select>
+          </label>
+          <p class="field-hint" data-i18n="deviceHint">
+            Device names appear after you allow access.
+          </p>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="playbackSettings">Playback</legend>
+          <label><span data-i18n="startupBuffer">Playback buffer</span>
+            <select id="startup-buffer">
+              <option value="0" data-i18n="immediatePlayback">Play immediately</option>
+              <option value="400">400 ms</option>
+              <option value="800">800 ms</option>
+              <option value="1200">1,200 ms</option>
+              <option value="1800">1,800 ms</option>
+              <option value="2400">2,400 ms</option>
+            </select>
+          </label>
+          <p class="field-hint" data-i18n="bufferHint">A longer buffer can reduce gaps. Short replies play as soon as they finish.</p>
+        </fieldset>
+        <button type="submit" class="secondary-button" id="settings-done" data-i18n="settingsDone">Done</button>
+      </form>
+    </dialog>
+    <dialog id="agent-dialog" class="dialog" aria-labelledby="agent-title">
+      <div class="dialog-heading">
+        <h2 id="agent-title" data-i18n="agentTitle">Agent settings</h2>
+        <button class="icon-button dialog-close" data-label="close">
+          <svg class="icon"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <form id="agent-form" autocomplete="off">
+        <div class="agent-body">
+          <p id="agent-intro" data-i18n="agentIntro"></p>
+          <fieldset aria-labelledby="agent-title">
+            <label>
+              <input type="radio" name="agent" id="agent-off" value="" checked />
+              <span data-i18n="agentOff"></span>
+            </label>
+            <label>
+              <input type="radio" name="agent" id="agent-codex" value="codex" disabled />
+              <span>Codex</span>
+              <small id="agent-codex-hint" hidden></small>
+            </label>
+            <label>
+              <input type="radio" name="agent" id="agent-gemini" value="gemini" />
+              <span>Gemini API</span>
+            </label>
+            <label>
+              <input type="radio" name="agent" id="agent-deepseek" value="deepseek" />
+              <span>DeepSeek API</span>
+            </label>
+          </fieldset>
+          <div id="agent-local" hidden>
+            <strong data-i18n="agentWorkspace"></strong>
+            <code id="agent-workspace" dir="ltr"></code>
+            <p data-i18n="agentPermissions"></p>
+            <label class="frame-permission">
+              <input type="checkbox" id="agent-share-frames" aria-describedby="agent-frame-notice" disabled />
+              <span data-i18n="shareFrames"></span>
+              <small id="agent-frame-notice" data-i18n="shareFramesNotice"></small>
+            </label>
+          </div>
+          <div id="agent-api" hidden>
+            <label for="agent-model" data-i18n="apiModel"></label>
+            <input id="agent-model" type="text" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="none" required disabled />
+            <label for="agent-key">API Key</label>
+            <input id="agent-key" type="password" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="none" disabled />
+            <p data-i18n="apiPermissions"></p>
+          </div>
+          <section id="agent-tools" aria-labelledby="agent-tool-title">
+            <h3>
+              <span id="agent-tool-title" data-i18n="availableTools"></span>
+              <span id="agent-tool-count" aria-live="polite"></span>
+            </h3>
+            <div id="agent-tool-list"></div>
+            <p id="agent-tool-message" role="status" hidden></p>
+          </section>
+        </div>
+        <p id="agent-error" role="alert" hidden></p>
+        <div class="dialog-footer">
+          <button id="agent-cancel" class="secondary-button" type="button" data-i18n="agentCancel"></button>
+          <button id="agent-save" class="secondary-button" type="submit" data-i18n="agentSave"></button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script type="module" src="/static/js/app.js?v=1.5.0-language.1"></script>
+  </body>
+</html>

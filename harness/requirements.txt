@@ -1,0 +1,7 @@
+# Realtime-Venus-Harness media support (no model or browser dependencies)
+Pillow>=10.4,<13
+async-timeout>=4.0.3,<6; python_version < "3.11"
+av>=12,<19
+
+# Public daily APIs and Gemini REST transport
+httpx>=0.28,<1

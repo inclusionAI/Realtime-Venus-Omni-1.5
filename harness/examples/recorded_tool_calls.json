@@ -1,0 +1,230 @@
+{
+  "model": null,
+  "unit_ms": 500,
+  "utterance": "帮我同时查一下，A栋三楼和B栋五楼分别有哪些空闲工位？",
+  "units": [
+    {
+      "generated_ids": [
+        151705
+      ],
+      "decoded": "<|listen|>"
+    },
+    {
+      "generated_ids": [
+        151705
+      ],
+      "decoded": "<|listen|>"
+    },
+    {
+      "generated_ids": [
+        151705
+      ],
+      "decoded": "<|listen|>"
+    },
+    {
+      "generated_ids": [
+        151705
+      ],
+      "decoded": "<|listen|>"
+    },
+    {
+      "generated_ids": [
+        151705
+      ],
+      "decoded": "<|listen|>"
+    },
+    {
+      "generated_ids": [
+        151705
+      ],
+      "decoded": "<|listen|>"
+    },
+    {
+      "generated_ids": [
+        151705
+      ],
+      "decoded": "<|listen|>"
+    },
+    {
+      "generated_ids": [
+        151705
+      ],
+      "decoded": "<|listen|>"
+    },
+    {
+      "generated_ids": [
+        151705
+      ],
+      "decoded": "<|listen|>"
+    },
+    {
+      "generated_ids": [
+        151705
+      ],
+      "decoded": "<|listen|>"
+    },
+    {
+      "generated_ids": [
+        151705
+      ],
+      "decoded": "<|listen|>"
+    },
+    {
+      "generated_ids": [
+        151705
+      ],
+      "decoded": "<|listen|>"
+    },
+    {
+      "generated_ids": [
+        151706,
+        52801,
+        3837,
+        151718
+      ],
+      "decoded": "<|speak|>好，<|chunk_eos|>"
+    },
+    {
+      "generated_ids": [
+        151706,
+        35946,
+        36407,
+        32876,
+        1773,
+        151718
+      ],
+      "decoded": "<|speak|>我来查。<|chunk_eos|>"
+    },
+    {
+      "generated_ids": [
+        151706,
+        151748,
+        4913,
+        606,
+        3252,
+        2028,
+        15768,
+        74,
+        26173,
+        12535,
+        2198,
+        16370,
+        22317,
+        23296,
+        4136,
+        3252,
+        32,
+        2198,
+        30449,
+        4136,
+        3252,
+        18,
+        30975,
+        151749,
+        151718
+      ],
+      "decoded": "<|speak|><delegate>{\"name\":\"check_desk_availability\",\"arguments\":{\"building_code\":\"A\",\"floor_code\":\"3\"}}</delegate><|chunk_eos|>"
+    },
+    {
+      "generated_ids": [
+        151706,
+        151748,
+        4913,
+        606,
+        3252,
+        2028,
+        15768,
+        74,
+        26173,
+        12535,
+        2198,
+        16370,
+        22317,
+        23296,
+        4136,
+        3252,
+        33,
+        2198,
+        30449,
+        4136,
+        3252,
+        20,
+        30975,
+        151749,
+        151718
+      ],
+      "decoded": "<|speak|><delegate>{\"name\":\"check_desk_availability\",\"arguments\":{\"building_code\":\"B\",\"floor_code\":\"5\"}}</delegate><|chunk_eos|>"
+    },
+    {
+      "generated_ids": [
+        151706,
+        151717,
+        151718
+      ],
+      "decoded": "<|speak|><|turn_eos|><|chunk_eos|>"
+    },
+    {
+      "generated_ids": [
+        151705
+      ],
+      "decoded": "<|listen|>"
+    },
+    {
+      "generated_ids": [
+        151706,
+        32,
+        102560,
+        151718
+      ],
+      "decoded": "<|speak|>A栋<|chunk_eos|>"
+    }
+  ],
+  "feedback": "<backend>A 栋 3 层空闲工位为A-301、A-307。 B 栋 5 层空闲工位为B-518。</backend>",
+  "feedback_ids": [
+    151750,
+    32,
+    51461,
+    233,
+    220,
+    18,
+    79621,
+    224,
+    34794,
+    100836,
+    48692,
+    24156,
+    17714,
+    32,
+    12,
+    18,
+    15,
+    16,
+    5373,
+    32,
+    12,
+    18,
+    15,
+    22,
+    1773,
+    425,
+    51461,
+    233,
+    220,
+    20,
+    79621,
+    224,
+    34794,
+    100836,
+    48692,
+    24156,
+    17714,
+    33,
+    12,
+    20,
+    16,
+    23,
+    1773,
+    151751
+  ],
+  "public_reply": "A栋三楼空闲工位有A三零一、A三零七；B栋五楼空闲工位是B五一八。"
+}

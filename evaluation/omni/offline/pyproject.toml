@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omni-eval"
+version = "0.1.0"
+description = "Local audio-visual evaluation across eight benchmarks"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["realtime-venus-model==0.1.0", "numpy>=1.26,<3", "pillow>=10,<12"]
+
+[project.optional-dependencies]
+inference = [
+    "torch", "accelerate>=1,<2", "peft>=0.18,<0.20", "safetensors>=0.5",
+    "decord==0.6.0; sys_platform == 'linux'",
+    "librosa>=0.11,<0.12", "moviepy>=2.2,<3", "imageio-ffmpeg==0.6.0", "einops>=0.8",
+]
+parquet = ["pyarrow>=14"]
+judge = ["openai>=1.30,<3"]
+
+[project.scripts]
+omni-eval = "omni_eval.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["omni_eval*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

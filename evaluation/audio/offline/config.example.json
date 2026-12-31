@@ -1,0 +1,5 @@
+{
+  "batch_size": 1,
+  "max_new_tokens": 32,
+  "num_beams": 1
+}

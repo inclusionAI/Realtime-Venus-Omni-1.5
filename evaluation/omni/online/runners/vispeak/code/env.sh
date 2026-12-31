@@ -1,0 +1,15 @@
+#!/bin/bash
+set -eo pipefail
+umask 077
+export B=__VENUS_BENCHMARK_ROOT__
+export M=__VENUS_RUN_NAME_050__ PY=__VENUS_PYTHON__
+export W=__VENUS_MODEL__
+export A="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export T=__VENUS_WORK_PATH_005__$M V="${VENUS_EVAL_RESULTS:-$B/results/vispeak/$M}" Z="${VENUS_EVAL_RESULTS:+$VENUS_EVAL_RESULTS/control}"
+export Z="${Z:-$B/results/control/$M}"
+export H="$W"
+export PYTHONDONTWRITEBYTECODE=1 USE_TF=0 USE_FLAX=0 USE_TORCH=1 OPENBLAS_NUM_THREADS=1
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 NUMEXPR_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false DISABLE_ADDMM_CUDA_LT=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export PYTHONNOUSERSITE=1 HF_HOME="$T/hf" NUMBA_CACHE_DIR="$T/numba" XDG_CACHE_HOME="$T/xdg"
+mkdir -p "$T" "$V" "$Z"
+cd "$T"

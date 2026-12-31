@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audio-eval"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["realtime-venus-model==0.1.0", "torch", "librosa", "tqdm", "soundfile"]
+
+[project.optional-dependencies]
+parquet = ["pyarrow>=14"]
+
+[project.scripts]
+audio-eval = "audio_eval.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["audio_eval*"]

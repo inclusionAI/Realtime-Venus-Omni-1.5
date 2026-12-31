@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "Realtime-Venus-Demos"
+version = "1.5.0"
+description = "Realtime-Venus-Omni-1.5 realtime demo with local tool execution"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "LEGAL.md", "web/fonts/*-LICENSE.txt"]
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[project.scripts]
+venus-demo = "demos.__main__:main"
+
+[tool.setuptools]
+include-package-data = false
+packages = ["demos", "demos.server", "demos.model"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements/web.txt", "requirements/package.txt"]}
+
+[tool.setuptools.package-dir]
+demos = "."
+
+[tool.setuptools.package-data]
+demos = [
+    "assets/*.png",
+    "requirements/*.txt",
+    "web/index.html",
+    "web/js/*.js",
+    "web/css/*.css",
+    "web/images/*.png",
+    "web/images/*.gif",
+    "web/fonts/*.woff2",
+    "web/fonts/*-LICENSE.txt",
+]
+"demos.model" = ["pa-profile.txt"]

@@ -1,0 +1,7 @@
+{
+  "model": "../weights/model",
+  "benchmark_root": "assets/benchmark_tree",
+  "work_directory": "work/online",
+  "bindings": {},
+  "benchmarks": {}
+}

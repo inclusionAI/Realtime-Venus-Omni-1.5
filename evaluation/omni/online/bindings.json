@@ -1,0 +1,385 @@
+{
+  "benchmark_root": {
+    "kind": "benchmark_root",
+    "description": "Local benchmark data, runtime dependencies and run contracts",
+    "files": [
+      "memory/interactionbench/code/run.py",
+      "memory/interactionbench/code/runner/interaction_protocol.py",
+      "runners/interactionbench/code/run.py",
+      "runners/interactionbench/dependencies/runner/interaction_protocol.py",
+      "runners/interactionbench/dependencies/runner/scoring/score_ready.py",
+      "runners/omni-life/dependencies/duplex_eval/omnilife_data_score.py",
+      "runners/omni-life/speech/omnilife_native_worker.py",
+      "runners/omni-life/text/omnilife_native_worker.py",
+      "runners/omniinteract/code/launch.sh",
+      "runners/omniinteract/code/score.sh",
+      "runners/openmmi/code/env.sh",
+      "runners/openmmi/code/finish.sh",
+      "runners/vispeak/code/env.sh",
+      "runners/vispeak/code/run_native.py",
+      "runners/vispeak/dependencies/native_scoring/api_next.py"
+    ]
+  },
+  "memory_interaction_catalog": {
+    "kind": "asset",
+    "description": "Local 1,060-item InteractionBench input catalog JSON",
+    "files": [
+      "memory/interactionbench/code/run.py"
+    ]
+  },
+  "memory_interaction_role": {
+    "kind": "run_name",
+    "description": "InteractionBench local role label used in reference configs",
+    "files": [
+      "memory/interactionbench/code/run.py"
+    ]
+  },
+  "memory_ovb_cohort": {
+    "kind": "asset",
+    "description": "Local OmniVideoBench cohort JSON with entries, assignments, smoke selection and score subsets",
+    "files": [
+      "memory/omnivideobench/RUN_CONFIG.json",
+      "memory/omnivideobench/code/score_logits.py"
+    ]
+  },
+  "memory_sha256_007": {
+    "kind": "sha256",
+    "description": "SHA-256 of the matching local run dependency or artifact",
+    "files": [
+      "memory/interactionbench/code/runner/prepare_interaction_catalog.py"
+    ]
+  },
+  "memory_sha256_008": {
+    "kind": "sha256",
+    "description": "SHA-256 of the matching local run dependency or artifact",
+    "files": [
+      "memory/interactionbench/code/runner/prepare_interaction_catalog.py"
+    ]
+  },
+  "memory_sha256_009": {
+    "kind": "sha256",
+    "description": "SHA-256 of the matching local run dependency or artifact",
+    "files": [
+      "memory/interactionbench/code/runner/prepare_interaction_catalog.py"
+    ]
+  },
+  "memory_sha256_010": {
+    "kind": "sha256",
+    "description": "SHA-256 of the matching local run dependency or artifact",
+    "files": [
+      "memory/interactionbench/code/runner/select_smoke_items.py"
+    ]
+  },
+  "memory_work_path_002": {
+    "kind": "work_path",
+    "description": "work path",
+    "files": [
+      "memory/interactionbench/code/run.py"
+    ]
+  },
+  "memory_work_path_003": {
+    "kind": "work_path",
+    "description": "work path",
+    "files": [
+      "memory/interactionbench/code/run.py"
+    ]
+  },
+  "model": {
+    "kind": "model",
+    "description": "Local model directory for the reported run",
+    "files": [
+      "memory/interactionbench/code/run.py",
+      "memory/omnivideobench/RUN_CONFIG.json",
+      "runners/interactionbench/code/run.py",
+      "runners/omni-life/speech/omnilife_native_worker.py",
+      "runners/omni-life/text/omnilife_native_worker.py",
+      "runners/omniinteract/code/launch.sh",
+      "runners/openmmi/code/env.sh",
+      "runners/openmmi/code/finish.sh",
+      "runners/vispeak/code/env.sh"
+    ]
+  },
+  "path_013": {
+    "kind": "path",
+    "description": "Local directory containing Qwen3-ForcedAligner-0.6B",
+    "files": [
+      "runners/omniinteract/code/score.sh"
+    ]
+  },
+  "python": {
+    "kind": "python",
+    "description": "Python executable for the evaluation runtime",
+    "files": [
+      "runners/omniinteract/code/launch.sh",
+      "runners/omniinteract/code/score.sh",
+      "runners/openmmi/code/env.sh",
+      "runners/openmmi/code/finish.sh",
+      "runners/vispeak/code/env.sh"
+    ]
+  },
+  "run_name_002": {
+    "kind": "run_name",
+    "description": "Local run label or directory component",
+    "files": [
+      "runners/interactionbench/code/run.py"
+    ]
+  },
+  "run_name_020": {
+    "kind": "run_name",
+    "description": "Local run label or directory component",
+    "files": [
+      "runners/omni-life/speech/omnilife_native_worker.py"
+    ]
+  },
+  "run_name_022": {
+    "kind": "run_name",
+    "description": "Local run label or directory component",
+    "files": [
+      "runners/omni-life/text/omnilife_native_worker.py"
+    ]
+  },
+  "run_name_033": {
+    "kind": "run_name",
+    "description": "Local run label or directory component",
+    "files": [
+      "runners/openmmi/code/env.sh",
+      "runners/openmmi/code/finish.sh"
+    ]
+  },
+  "run_name_039": {
+    "kind": "run_name",
+    "description": "Local run label or directory component",
+    "files": [
+      "runners/vispeak/code/audit.py",
+      "runners/vispeak/code/check_judge.py",
+      "runners/vispeak/code/infer.py",
+      "runners/vispeak/code/judge.py"
+    ]
+  },
+  "run_name_050": {
+    "kind": "run_name",
+    "description": "Local run label or directory component",
+    "files": [
+      "runners/vispeak/code/env.sh"
+    ]
+  },
+  "sha256_046": {
+    "kind": "sha256",
+    "description": "SHA-256 of the matching local run dependency or artifact",
+    "files": [
+      "runners/interactionbench/dependencies/runner/prepare_interaction_catalog.py",
+      "runners/interactionbench/dependencies/runner/scoring/score_ready.py"
+    ]
+  },
+  "sha256_047": {
+    "kind": "sha256",
+    "description": "SHA-256 of the matching local run dependency or artifact",
+    "files": [
+      "runners/interactionbench/dependencies/runner/prepare_interaction_catalog.py",
+      "runners/interactionbench/dependencies/runner/scoring/score_ready.py"
+    ]
+  },
+  "sha256_048": {
+    "kind": "sha256",
+    "description": "SHA-256 of the matching local run dependency or artifact",
+    "files": [
+      "runners/interactionbench/dependencies/runner/prepare_interaction_catalog.py",
+      "runners/interactionbench/dependencies/runner/scoring/score_ready.py"
+    ]
+  },
+  "sha256_059": {
+    "kind": "sha256",
+    "description": "SHA-256 of the matching local run dependency or artifact",
+    "files": [
+      "runners/interactionbench/dependencies/runner/scoring/score_ready.py"
+    ]
+  },
+  "sha256_060": {
+    "kind": "sha256",
+    "description": "SHA-256 of the matching local run dependency or artifact",
+    "files": [
+      "runners/interactionbench/dependencies/runner/scoring/score_ready.py"
+    ]
+  },
+  "sha256_061": {
+    "kind": "sha256",
+    "description": "SHA-256 of the matching local run dependency or artifact",
+    "files": [
+      "runners/interactionbench/dependencies/runner/scoring/score_ready.py"
+    ]
+  },
+  "sha256_062": {
+    "kind": "sha256",
+    "description": "SHA-256 of the matching local run dependency or artifact",
+    "files": [
+      "runners/interactionbench/dependencies/runner/scoring/score_ready.py"
+    ]
+  },
+  "sha256_063": {
+    "kind": "sha256",
+    "description": "SHA-256 of the matching local run dependency or artifact",
+    "files": [
+      "runners/interactionbench/dependencies/runner/scoring/score_ready.py"
+    ]
+  },
+  "sha256_064": {
+    "kind": "sha256",
+    "description": "SHA-256 of the matching local run dependency or artifact",
+    "files": [
+      "runners/interactionbench/dependencies/runner/scoring/score_ready.py"
+    ]
+  },
+  "sha256_065": {
+    "kind": "sha256",
+    "description": "SHA-256 of the matching local run dependency or artifact",
+    "files": [
+      "runners/interactionbench/dependencies/runner/select_smoke_items.py"
+    ]
+  },
+  "sha256_078": {
+    "kind": "sha256",
+    "description": "SHA-256 of the matching local run dependency or artifact",
+    "files": [
+      "runners/omni-life/dependencies/duplex_eval/omnilife_data_score.py"
+    ]
+  },
+  "sha256_079": {
+    "kind": "sha256",
+    "description": "SHA-256 of Omni-Life protocol/streaming-scoring.json",
+    "files": [
+      "runners/omni-life/dependencies/duplex_eval/omnilife_data_score.py",
+      "runners/omni-life/dependencies/streaming_scores.py",
+      "runners/omni-life/speech/omnilife_native_worker.py",
+      "runners/omni-life/text/omnilife_native_worker.py"
+    ]
+  },
+  "sha256_080": {
+    "kind": "sha256",
+    "description": "SHA-256 of Omni-Life protocol/semantic-judge.json",
+    "files": [
+      "runners/omni-life/dependencies/duplex_eval/omnilife_data_score.py"
+    ]
+  },
+  "sha256_083": {
+    "kind": "sha256",
+    "description": "SHA-256 of the matching local run dependency or artifact",
+    "files": [
+      "runners/omni-life/dependencies/duplex_eval/omnilife_data_score.py"
+    ]
+  },
+  "sha256_084": {
+    "kind": "sha256",
+    "description": "SHA-256 of the matching local run dependency or artifact",
+    "files": [
+      "runners/omni-life/dependencies/duplex_eval/omnilife_data_score.py",
+      "runners/omni-life/dependencies/duplex_eval/omnilife_native_worker.py",
+      "runners/omni-life/text/omnilife_native_worker.py"
+    ]
+  },
+  "sha256_093": {
+    "kind": "sha256",
+    "description": "SHA-256 of the matching local run dependency or artifact",
+    "files": [
+      "runners/omni-life/speech/omnilife_native_worker.py",
+      "runners/omni-life/text/omnilife_native_worker.py"
+    ]
+  },
+  "sha256_104": {
+    "kind": "sha256",
+    "description": "SHA-256 of the matching local run dependency or artifact",
+    "files": [
+      "runners/vispeak/code/judge.py"
+    ]
+  },
+  "sha256_105": {
+    "kind": "sha256",
+    "description": "SHA-256 of the matching local run dependency or artifact",
+    "files": [
+      "runners/vispeak/code/judge.py"
+    ]
+  },
+  "work_path_005": {
+    "kind": "work_path",
+    "description": "work path",
+    "files": [
+      "runners/interactionbench/code/run.py",
+      "runners/omni-life/speech/omnilife_native_worker.py",
+      "runners/omni-life/text/omnilife_native_worker.py",
+      "runners/openmmi/code/env.sh",
+      "runners/vispeak/code/env.sh"
+    ]
+  },
+  "work_path_006": {
+    "kind": "work_path",
+    "description": "work path",
+    "files": [
+      "runners/interactionbench/code/run.py"
+    ]
+  },
+  "work_path_012": {
+    "kind": "work_path",
+    "description": "work path",
+    "files": [
+      "runners/omniinteract/code/env.sh",
+      "runners/omniinteract/code/protocol.py"
+    ]
+  },
+  "work_path_013": {
+    "kind": "work_path",
+    "description": "work path",
+    "files": [
+      "runners/omniinteract/code/launch.sh"
+    ]
+  },
+  "work_path_015": {
+    "kind": "work_path",
+    "description": "work path",
+    "files": [
+      "runners/omniinteract/code/score.sh"
+    ]
+  },
+  "work_path_016": {
+    "kind": "work_path",
+    "description": "work path",
+    "files": [
+      "runners/omniinteract/code/score.sh"
+    ]
+  },
+  "omniinteract_manifest": {
+    "kind": "path",
+    "description": "OmniInteract manifest of the fixed 250 benchmark inputs",
+    "files": [
+      "runners/omniinteract/code/protocol.py"
+    ]
+  },
+  "interaction_catalog": {
+    "kind": "path",
+    "description": "Gold-free InteractionBench inference catalog for the published 2 FPS profile",
+    "files": [
+      "runners/interactionbench/code/run.py"
+    ]
+  },
+  "interaction_media_pts": {
+    "kind": "path",
+    "description": "Decoded frame presentation timestamps for the InteractionBench videos",
+    "files": [
+      "memory/interactionbench/code/runner/prepare_interaction_catalog.py",
+      "runners/interactionbench/dependencies/runner/prepare_interaction_catalog.py"
+    ]
+  },
+  "omnilife_catalog": {
+    "kind": "path",
+    "description": "Omni-Life r3.4 inference catalog with text and speech inputs",
+    "files": [
+      "runners/omni-life/speech/omnilife_native_worker.py",
+      "runners/omni-life/text/omnilife_native_worker.py"
+    ]
+  },
+  "omnimmi_system_prompt": {
+    "kind": "path",
+    "description": "Plain-text OmniMMI PA system prompt for the published model",
+    "files": [
+      "runners/openmmi/code/replay.py"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+# Frontend CLI inference on Python 3.12. Install compatible builds of
+# torch, torchvision and torchaudio for your CUDA environment first.
+transformers==4.57.1
+accelerate==1.11.0
+tokenizers==0.22.2
+huggingface-hub==0.36.0
+numpy==2.2.6
+Pillow
+imageio-ffmpeg==0.6.0
+
+# Audio processing, speech tokenization and synthesis
+librosa==0.11.0
+soundfile
+stepaudio2-minicpmo==0.1.1
+s3tokenizer==0.3.0
+diffusers==0.35.2
+onnx>=1.17,<2
+onnxruntime==1.22.1
+HyperPyYAML==1.2.3
+ruamel.yaml==0.18.16
+einops>=0.8

@@ -1,0 +1,16 @@
+/runtime/
+/workspace/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.env
+.env.*
+/general-workspace/
+/daily.json
+.venv*/
+.DS_Store
+*.log
+*.sqlite*
+*.safetensors

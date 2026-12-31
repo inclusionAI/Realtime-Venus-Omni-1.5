@@ -1,0 +1,39 @@
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/config.yaml
+/config.local*.json
+/harness/config.local*.json
+
+# Python environments and build artifacts
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.DS_Store
+
+# Downloaded weights and caches
+/weights/
+/model_weight/
+/Realtime-Venus-Omni-1.5/
+*.safetensors
+.cache/
+
+# Inference outputs and local sessions
+/runtime/
+/runs/
+/output/
+/workspace/
+frontend/**/cache/
+frontend/**/tmp/
+frontend/**/output/
+frontend/**/results_wavs/
+*.log
+*.sqlite*

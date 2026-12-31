@@ -1,0 +1,13 @@
+# Local web and Harness host, Python 3.11 or 3.12, no CUDA.
+numpy==2.3.5
+pillow==11.3.0
+soxr>=0.3.2,<2
+fastapi>=0.128,<1
+uvicorn>=0.40,<1
+websockets>=15,<16
+httpx>=0.28,<1
+av>=13,<19
+soundfile>=0.12,<1
+scipy>=1.12,<2
+tokenizers>=0.22,<0.23
+imageio-ffmpeg>=0.5,<1

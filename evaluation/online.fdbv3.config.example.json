@@ -1,0 +1,10 @@
+{
+  "model": "../weights/model",
+  "work_directory": "work/online-fdbv3",
+  "benchmarks": {
+    "fdbv3": {
+      "fdbv3_audio_root": "data/fdb_v3_data_released",
+      "fdbv3_upstream": "data/Full-Duplex-Bench"
+    }
+  }
+}

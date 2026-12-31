@@ -1,0 +1,26 @@
+{
+  "model": {
+    "path": "../../../weights/model",
+    "adapter": null
+  },
+  "output": "runs",
+  "benchmarks": {
+    "daily_omni": {"root": "data/Daily-Omni"},
+    "worldsense": {"root": "data/WorldSense"},
+    "omnivideobench": {"root": "data/OmniVideoBench"},
+    "lvomnibench": {"root": "data/LVOmniBench"},
+    "streamingbench": {"root": "data/StreamingBench"},
+    "ovobench": {"root": "data/OVO-Bench"},
+    "proactivevideoqa": {
+      "root": "data/ProactiveVideoQA",
+      "options": {"judgments": "runs/proactivevideoqa/official/ratings.jsonl"}
+    },
+    "omnipro": {
+      "root": "data/OmniPro",
+      "options": {
+        "prompts": "tools/OmniPro/utils/prompts.py",
+        "probe_times": "data/OmniPro/probe_times.json"
+      }
+    }
+  }
+}

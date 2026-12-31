@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv*/
+.env
+.env.*
+.DS_Store
+/runtime/
+/venus-demo.json
+/workspace/
+/general-workspace/
+/daily.json
+*.log
+*.sqlite*
+*.safetensors

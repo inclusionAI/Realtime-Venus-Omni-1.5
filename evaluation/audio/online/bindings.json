@@ -1,0 +1,23 @@
+{
+  "audio_fdb_data_root": {
+    "kind": "path",
+    "description": "Local FDB v1.5 evaluation audio data directory",
+    "files": [
+      "runners/fdb_v1.5/launch.py"
+    ]
+  },
+  "audio_fdb_reference_audio": {
+    "kind": "asset",
+    "description": "Local reference WAV for the FDB v1.5 server",
+    "files": [
+      "runners/fdb_v1.5/launch.py"
+    ]
+  },
+  "model": {
+    "kind": "model",
+    "description": "Local model directory for the reported run",
+    "files": [
+      "runners/fdb_v1.5/launch.py"
+    ]
+  }
+}

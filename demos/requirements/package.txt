@@ -1,0 +1,2 @@
+# Wheel metadata. install.sh supplies the matching sibling source tree directly.
+Realtime-Venus-Harness==1.5.0

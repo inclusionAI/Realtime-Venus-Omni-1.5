@@ -1,0 +1,18 @@
+Realtime-Venus evaluation code
+
+The license at the repository root covers the project-authored evaluation code.
+Third-party packages and assets retain their applicable licenses and attribution.
+
+* Full-Duplex-Bench v1.5 evaluator and benchmark material are distributed under
+  CC BY-NC 4.0. See audio/online/runners/fdb_v1.5/LICENSE.
+* The FDB v3 data preparation command downloads the public Full-Duplex-Bench
+  release separately. Its datasets, gold labels and scorers use the upstream
+  terms at https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/LICENSE.
+* The MiniCPM-o-derived code retains the copyright notices in the source.
+  The audio offline code and Omni-Life dependencies include Apache-2.0
+  license texts in their respective directories.
+* The Realtime-Venus logo animation's license is included at
+  docs/images/venus-logo.LICENSE. LEGAL.md lists the model hub icon notices.
+
+Model checkpoints and benchmark data published separately follow the
+terms provided with their releases.

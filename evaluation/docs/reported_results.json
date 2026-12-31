@@ -1,0 +1,90 @@
+{
+  "description": "Published metrics and measurement details for the technical report. The runners do not read this file. Reproduction requires matching data, model and evaluation protocol.",
+  "audio": {
+    "fdbv3": {
+      "metric": "Pass@1 percent",
+      "value": 69.0,
+      "display": "69%",
+      "coverage": 100,
+      "audio": "native_whisper",
+      "tool_count": 12,
+      "decode_mode": "sampling",
+      "judge": "gpt-4o-2024-11-20",
+      "gold": "original_fdbv3",
+      "argument_accuracy": 0.74168,
+      "tool_selection_f1": 0.86257,
+      "missed": 13,
+      "single": {
+        "rows": 66,
+        "tool_selection_f1": 0.8181818181818182,
+        "argument_accuracy": 0.7121212121212122,
+        "pass_at_1": 0.7121212121212122,
+        "missed": 12
+      },
+      "multi": {
+        "rows": 34,
+        "tool_selection_f1": 0.948735294117647,
+        "argument_accuracy": 0.7990588235294118,
+        "pass_at_1": 0.6470588235294118,
+        "missed": 1
+      }
+    }
+  },
+  "omni": {
+    "interactionbench": {
+      "metric": "Overall",
+      "value": 45.124,
+      "display": "45.1",
+      "coverage": 1060,
+      "accuracy": 50.791,
+      "timing_accuracy": 49.686,
+      "silence_compliance": 55.599
+    },
+    "omniinteract": {
+      "metric": "IA-QTF1",
+      "value": 0.2660056321446427,
+      "display": "0.266",
+      "coverage": 250,
+      "audio": "native_whisper",
+      "transcript": "aligned",
+      "answer_slots": 1430
+    },
+    "omni-life/text": {
+      "metric": "scene accuracy percent",
+      "value": 28.75,
+      "display": "28.75%",
+      "capture_protocol": "label_conditioned_eof",
+      "coverage": 400,
+      "audio": "native_whisper",
+      "dataset": "20261126-r3.4",
+      "correct": 115
+    },
+    "omni-life/speech": {
+      "metric": "scene accuracy percent",
+      "value": 25.0,
+      "display": "25.00%",
+      "capture_protocol": "label_conditioned_eof",
+      "coverage": 400,
+      "audio": "native_whisper",
+      "dataset": "20261126-r3.4",
+      "correct": 100
+    },
+    "vispeak": {
+      "metric": "task-macro answer score",
+      "value": 2.8083333333333336,
+      "display": "2.8083",
+      "coverage": 800,
+      "fps": 2
+    },
+    "openmmi": {
+      "metric": "PA one-to-one event micro F1",
+      "value": 0.4608,
+      "display": "46.08%",
+      "coverage": 200,
+      "official_first_trigger_accuracy": 0.425,
+      "tp": 144,
+      "fp": 281,
+      "fn": 56
+    }
+  }
+}
