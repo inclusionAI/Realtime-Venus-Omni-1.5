@@ -1,6 +1,6 @@
 # Local web and Harness host, Python 3.11 or 3.12, no CUDA.
 numpy==2.3.5
-pillow==11.3.0
+pillow==13.0.0
 soxr>=0.3.2,<2
 fastapi>=0.128,<1
 uvicorn>=0.40,<1
