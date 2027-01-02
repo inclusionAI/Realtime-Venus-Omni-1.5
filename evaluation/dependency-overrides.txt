@@ -4,5 +4,5 @@ accelerate==1.11.0
 
 # minicpmo-utils publishes older media dependencies.
 librosa==0.11.0
-pillow==11.3.0
+pillow==13.0.0
 moviepy==2.2.1
